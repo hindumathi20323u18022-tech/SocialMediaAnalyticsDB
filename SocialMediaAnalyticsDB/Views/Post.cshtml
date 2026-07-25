@@ -1,0 +1,59 @@
+﻿@model IEnumerable<SocialMediaAnalyticsDB.Models.Post>
+
+<h2>Posts</h2>
+
+<p>
+    @Html.ActionLink("Create New Post",
+                     "Create",
+                     null,
+                     new { @class = "btn btn-success" })
+</p>
+
+<table class="table table-bordered">
+
+    <tr>
+
+        <th>Title</th>
+
+        <th>Content</th>
+
+        <th>Date</th>
+
+        <th>User</th>
+
+        <th>Actions</th>
+
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+
+            <td>@item.Title</td>
+
+            <td>@item.Content</td>
+
+            <td>@item.PostDate</td>
+
+            <td>@item.User.UserName</td>
+
+            <td>
+
+                @Html.ActionLink("Edit", "Edit", new { id = item.PostId }) |
+
+                @Html.ActionLink("Details", "Details", new { id = item.PostId }) |
+
+                @Html.ActionLink("Delete", "Delete", new { id = item.PostId }) |
+
+                @Html.ActionLink("Like", "AddLike", "Likes", new { id = item.PostId }, null) |
+
+                @Html.ActionLink("Comment", "Create", "Comments", new { id = item.PostId }, null) |
+
+                @Html.ActionLink("Share", "AddShare", "Shares", new { id = item.PostId }, null)
+
+            </td>
+
+        </tr>
+    }
+
+</table>

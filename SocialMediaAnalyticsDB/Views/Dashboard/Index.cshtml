@@ -1,0 +1,72 @@
+﻿
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+<h2>Social Media Analytics Dashboard</h2>
+
+<div class="row">
+
+    <div class="col-md-4">
+
+        <div class="alert alert-primary">
+            Total Users :
+            <strong>@ViewBag.TotalUsers</strong>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="alert alert-success">
+            Total Posts :
+            <strong>@ViewBag.TotalPosts</strong>
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="alert alert-warning">
+            Total Likes :
+            <strong>@ViewBag.TotalLikes</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+
+    <div class="col-md-6">
+
+        <div class="alert alert-info">
+            Total Comments :
+            <strong>@ViewBag.TotalComments</strong>
+        </div>
+
+    </div>
+
+    <div class="col-md-6">
+
+        <div class="alert alert-danger">
+            Total Shares :
+            <strong>@ViewBag.TotalShares</strong>
+        </div>
+
+    </div>
+
+</div>
+
+<hr />
+
+<p>
+
+    @Html.ActionLink("Manage Posts",
+                     "Index",
+                     "Posts",
+                     null,
+                     new { @class = "btn btn-primary" })
+
+</p>
+

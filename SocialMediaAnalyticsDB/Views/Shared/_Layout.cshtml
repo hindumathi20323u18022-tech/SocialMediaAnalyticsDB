@@ -1,0 +1,74 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+
+    <title>@ViewBag.Title - Social Media Analytics</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+
+        <div class="container">
+
+            @Html.ActionLink("Social Media Analytics",
+                             "Index",
+                             "Dashboard",
+                             null,
+                             new { @class = "navbar-brand" })
+
+            <ul class="nav navbar-nav">
+
+                <li>
+                    @Html.ActionLink("Dashboard",
+                                     "Index",
+                                     "Dashboard")
+                </li>
+
+                <li>
+                    @Html.ActionLink("Posts",
+                                     "Index",
+                                     "Posts")
+                </li>
+
+                <li>
+                    @Html.ActionLink("Register",
+                                     "Register",
+                                     "Account")
+                </li>
+
+                <li>
+                    @Html.ActionLink("Login",
+                                     "Login",
+                                     "Account")
+                </li>
+
+                <li>
+                    @Html.ActionLink("Logout",
+                                     "Logout",
+                                     "Account")
+                </li>
+
+            </ul>
+
+        </div>
+
+    </nav>
+
+    <div class="container">
+
+        @RenderBody()
+
+    </div>
+
+    <script src="~/Scripts/jquery-3.7.0.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>
